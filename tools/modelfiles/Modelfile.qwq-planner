@@ -1,0 +1,8 @@
+# QwQ-32B — Reasoning planner for code agent
+# Think tokens eat ~2-4K of context, so 16K gives ~12K usable
+FROM qwq:latest
+
+PARAMETER num_ctx 16384
+PARAMETER temperature 0.3
+PARAMETER num_predict 4096
+PARAMETER stop <|im_end|>

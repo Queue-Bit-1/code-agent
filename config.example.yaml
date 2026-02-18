@@ -1,0 +1,70 @@
+# ══════════════════════════════════════════════════════════════
+# Code Agent — Example Configurations for 3090 (24GB)
+# ══════════════════════════════════════════════════════════════
+# Create models with proper context first:
+#   cd tools/modelfiles && bash setup_models.sh
+#
+# Then copy this to config.yaml and uncomment ONE config block.
+#
+# reasoning: flag per model (-1=auto, 0=no, 1=yes)
+#   Auto-detect wraps: qwq, qwen3 (not qwen3coder), deepseek-r1
+#   Set explicitly if your custom model name doesn't match.
+# ══════════════════════════════════════════════════════════════
+
+# ── CONFIG A: Best quality (32B + 32B, models swap) ──────────
+llm:
+  provider: ollama
+  model_name: qwen25-coder-16k
+  base_url: http://localhost:11434
+  temperature: 0.3
+  max_tokens: 4096
+  models:
+    coder:
+      model_name: qwen25-coder-16k
+      reasoning: 0                     # coding model, no think tags
+    planner:
+      model_name: qwq-planner-16k
+      reasoning: 1                     # reasoning model, strip think tags
+
+# ── CONFIG B: Both resident (14B + 14B, no swapping) ─────────
+# llm:
+#   provider: ollama
+#   model_name: qwen25-coder-14b-16k
+#   base_url: http://localhost:11434
+#   temperature: 0.3
+#   max_tokens: 4096
+#   models:
+#     coder:
+#       model_name: qwen25-coder-14b-16k
+#       reasoning: 0
+#     planner:
+#       model_name: qwen3-planner-16k
+#       reasoning: 1
+
+# ── CONFIG C: Qwen3 coder with QwQ planner ───────────────────
+# If your qwen3coder DOES emit <think> tags, set reasoning: 1
+# llm:
+#   provider: ollama
+#   model_name: qwen3coder-16k:latest
+#   base_url: http://localhost:11434
+#   temperature: 0.3
+#   max_tokens: 4096
+#   models:
+#     coder:
+#       model_name: qwen3coder-16k:latest
+#       reasoning: 1                   # SET THIS if qwen3coder emits <think>
+#     planner:
+#       model_name: qwq-8k:latest
+#       reasoning: 1
+
+# ── Execution settings ───────────────────────────────────────
+execution:
+  timeout: 120
+  discovery_timeout: 30
+
+workflow:
+  limits:
+    phase1_max: 5
+    phase2_max: 5
+    same_error_abort: 3
+    max_recovery: 2

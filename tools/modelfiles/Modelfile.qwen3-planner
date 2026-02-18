@@ -1,0 +1,8 @@
+# Qwen3-14B — Lighter reasoning planner
+# Fits alongside coder model with room to spare
+FROM qwen3:14b
+
+PARAMETER num_ctx 16384
+PARAMETER temperature 0.3
+PARAMETER num_predict 4096
+PARAMETER stop <|im_end|>

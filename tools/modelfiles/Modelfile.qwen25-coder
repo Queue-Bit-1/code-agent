@@ -1,0 +1,9 @@
+# Qwen2.5-Coder-32B — Primary coder model
+# 16K context fits state + guidance + generated code
+FROM qwen2.5-coder:32b
+
+PARAMETER num_ctx 16384
+PARAMETER temperature 0.3
+PARAMETER num_predict 4096
+PARAMETER stop <|im_end|>
+PARAMETER stop <|endoftext|>

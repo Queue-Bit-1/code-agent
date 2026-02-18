@@ -1,0 +1,8 @@
+# DeepSeek-R1-Distill-Qwen-14B — Lightweight reasoning planner
+# Only ~10GB at Q4, leaves plenty of room for coder
+FROM deepseek-r1:14b
+
+PARAMETER num_ctx 16384
+PARAMETER temperature 0.3
+PARAMETER num_predict 4096
+PARAMETER stop <|end▁of▁sentence|>
